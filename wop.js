@@ -5,7 +5,7 @@ let lat,lon
 let temperature=document.querySelector(".temp");
 let ftemperaature=document.querySelector(".ftemp")
 let humidity=document.querySelector(".humidity");
-let rain=document.querySelector(".rain");
+let precitipation=document.querySelector(".rain");
 let wind=document.querySelector(".wind");
 let UV=document.querySelector(".UV");
 let code=document.querySelector(".code")
@@ -21,9 +21,51 @@ async function info(){
     let response=await fetch(url);
     let data=await response.json();
 
+//     interval
+// : 
+// 900
+// precipitation
+// : 
+// 0
+// relative_humidity_2m
+// : 
+// 83
+// temperature_2m
+// : 
+// 11.7
+// time
+// : 
+// "2026-12-31T21:45"
+// uv_index
+// : 
+// 0
+// weather_code
+// : 
+// 0
+// wind_speed_10m
+// : 
+// 6.5
+
      
 
     console.log(data.current);
+    temperature.hidden=false
+    
+     temperature.textContent = data.current.apparent_temperature + "°C";
+
+     ftemperaature.hidden=false
+     ftemperaature.textContent=data.current.temperature_2m
+
+     humidity.hidden=false;
+     humidity.textContent=data.current.relative_humidity_2m
+     wind.hidden=false;
+     wind.textContent=data.current.wind_speed_10m
+     precitipation.hidden=false;
+     precitipation.textContent=data.current.precitipation
+     code.hidden=false;
+     code.textContent=data.current.weather_code;
+
+
 }
 
 
