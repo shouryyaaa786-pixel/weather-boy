@@ -5,7 +5,7 @@ let lat,lon
 let temperature=document.querySelector(".temp");
 let ftemperaature=document.querySelector(".ftemp")
 let humidity=document.querySelector(".humidity");
-let precitipation=document.querySelector(".rain");
+let precipitation=document.querySelector(".rain");
 let wind=document.querySelector(".wind");
 let UV=document.querySelector(".UV");
 let code=document.querySelector(".code")
@@ -51,19 +51,63 @@ async function info(){
     console.log(data.current);
     temperature.hidden=false
     
-     temperature.textContent = data.current.apparent_temperature + "°C";
+     temperature.textContent = `TEMPERATURE: ${data.current.apparent_temperature} °C`;
 
      ftemperaature.hidden=false
-     ftemperaature.textContent=data.current.temperature_2m
+     ftemperaature.textContent=` FEELS LIKE : ${data.current.temperature_2m}`
 
      humidity.hidden=false;
-     humidity.textContent=data.current.relative_humidity_2m
+     humidity.textContent=`HUMIDITY: ${data.current.relative_humidity_2m}`
      wind.hidden=false;
-     wind.textContent=data.current.wind_speed_10m
-     precitipation.hidden=false;
-     precitipation.textContent=data.current.precitipation
-     code.hidden=false;
-     code.textContent=data.current.weather_code;
+     wind.textContent=`WIND ${data.current.wind_speed_10m}`
+     precipitation.hidden=false;
+     precipitation.textContent=`PRECIPITATION ${data.current.precipitation}`
+     
+     let c=data.current.weather_code;
+     code.hidden=false
+     if(c===0){
+        code.textContent=`Clear Sky ☀️`
+     }
+     else if(c==1){
+        code.textContent=`Mainly Clear`
+
+     }
+     else if(c==2){
+        code.textContent=`Partly Clear`
+
+     }
+     else if(c==3){
+        code.textContent=`Overcast`
+
+     }
+     else if(c==48||c==45){
+        code.textContent=`Foggy`
+
+     }
+     else if(c==51||c==53||c==55){
+        code.textContent=`Drizzle`
+
+     }
+     else if(c==61||c==63||c==65){
+        code.textContent=`Rain`
+
+     }
+     else if(c==71||73||75){
+        code.textContent=`Snow`
+
+     }
+     else if(c==80||81||82){
+        code.textContent=`Rain showers`
+
+     }
+     else if(c==95){
+        code.textContent=`Thunderstorm`
+
+     }
+     else if(c==96||c==99){
+        code.textContent=`Thunderstorm witl hail`
+
+     }
 
 
 }
