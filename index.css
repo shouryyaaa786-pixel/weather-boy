@@ -115,29 +115,17 @@ button:hover{
     font-size: 14px;
     line-height: 1.7;
 
-
-    @media(max-width:600px){
-        .container{
-            padding: 20px;
-        }
-    }
-
-    header{
-        flex-direction: column;
-        align-items: flex-start;
-    }
-    input{
-        width: 100%;
-    }
-    .search{
-        width: 100%;
-        flex-wrap: wrap;
-    }
-    .weather{
-        padding: 22px;
-    }
-    .temp{
-        font-size: 48px;
-    }
-    
 }
+
+.googleSearch{
+    margin:35px 0;
+
+}
+
+.googleSearch form{
+    display: flex;
+    gap:10px;
+    max-width: 550px;
+}
+
+  
