@@ -1,43 +1,118 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="index.css">
 </head>
-</head>
+
 <body>
 
     <div class="container">
         <header>
-            <h1>title of app</h1>
+            <h1>Built by Shourya</h1>
+        </header>
+
+        <!----date,clock,greeting--->
+
+        <section class="clock">
+            <p id="greeting">Good morning!</p>
+            <h1 id="clock">00:00</h1>
+            <p id="date">1-Jan-2027</p>
+        </section>
 
 
-         <div class="search">
-    <input type="text" class="input" placeholder="enter city name" value="">
+        <!----search link and --->
 
-    <button class="auto"> detect automatically</button>
+        <section class="googleSearch">
+            <form id="search" action="https://www.google.com/search" method="GET">
+                <input type="text" placeholder="search here" name="q" required>
+
+                <button type="submit">Search</button>
+
+            </form>
+        </section>
+
+
+
+ <!----weather--->
+
+ <section class="weather">
+
+            <h2>Weather</h2>
+
+        <div class="search">
+            <input type="text" class="input" placeholder="enter city name" value="">
+
+            <button class="auto"> detect automatically</button>
+        </div>
+
+
+
+       
+
+            <p class="temp" hidden></p>
+            <p class="code" hidden></p>
+
+            <div class="details">
+                <p class="ftemp" hidden></p>
+                <p class="humidity" hidden></p>
+                <p class="rain" hidden></p>
+
+                <p class="wind" hidden></p>
+                <p class="UV" hidden></p>
+
+            </div>
+        </section>
+
+
+    <!----Quick Links--->>
+    <section class="quickLinks">
+        <h2>Quick Links</h2>
+
+        <div class="bookmarks">
+            <a href="https://www.youtube.com/">Youtube</a>
+            <a href="https://github.com/">Github</a>
+            <a href="https://leetcode.com">Leetcode</a>
+            <a href="https://chatgpt.com">ChatGPT</a>
+        </div>
+    </section>
+
+    <section class="todo-section">
+        <h2>Tasks</h2>
+
+        <form id="todoForm">
+            <input type="text" id="todoInput" placeholder="type to do...">
+
+            <button type="submit">Add</button>
+            </form>
+            <ul id="todoList"></ul>
+
+            </section>
+        
+
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
     </div>
-    </header>
-
-
-    <section class="weather">
-
-    <p class="temp" hidden></p>
-    <p class="code" hidden></p>
-
-    <div class="details">
-    <p class="ftemp" hidden></p>
-    <p class="humidity" hidden></p>
-    <p class="rain" hidden></p>
-    
-    <p class="wind" hidden></p>
-    <p class="UV" hidden></p>
-
-    </div></section></div>
 
     <script src="wop.js"></script>
-    
+    <script src="clock.js"></script>
+        <script src="search.js"></script>
+
 </body>
+
 </html>

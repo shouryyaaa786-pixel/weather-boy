@@ -10,7 +10,7 @@ let wind = document.querySelector(".wind");
 let UV = document.querySelector(".UV");
 let code = document.querySelector(".code")
 
-let accessKey = "mQby_1c9Vj8sGhQQClEWtB1SgjOd4fwTzxR-8M8bGC4";
+let accessKey = "";
 
 function conditionCode(c) {
     if (c === 0) {
@@ -269,4 +269,3 @@ inp.addEventListener("keypress", (e) => {
 
 })
 
-uiugiugyuftftiutrdytrduiytttuyyttrt
