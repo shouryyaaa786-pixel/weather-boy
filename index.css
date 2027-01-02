@@ -4,10 +4,67 @@
     box-sizing: border-box;
 }
 
+:root{
+    --desktop-bg:#eee8dc;
+    --surface:rgba(255,255,255);
+    --titlebar:#245442;
+    --taskbar:#183b30;
+    --accent:#c79b54;
+    --text:#202820;
+}
+[data-theme="maximalist"]{
+     --desktop-bg:#e85b38;
+    --surface:#ffdb79;
+    --titlebar:#a82727;
+    --taskbar:#29213b;
+    --accent:#f5b82e;
+    --text:#261b18;
+}
+[data-theme="atmosphere"]{
+     --desktop-bg:#b8d9e8;
+    --surface:#e7f1f5;
+    --titlebar:#397c9c;
+    --taskbar:#283b50;
+    --accent:#f5b94c;
+    --text:#173344;
+}
+
+.theme-selector{
+    margin:25px 0;
+}
+.theme-selector h2{
+    margin-bottom:12px;
+}
+.theme-options{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+.theme-btn{
+    background:var(--surface);
+    color:var(--text);
+    border:2px solid var(--titlebar);
+    border-radius:5px;
+}
+.theme-btn.active{
+    background:var(--accent);
+    border-color:var(--titlebar);
+    font-weight:bold;
+
+}
+
+body{
+    background-color:var(--desktop-bg);
+    color:var(--text);
+}
+
+
+
 body{
     min-height: 100vh;
     font-family: Arial, Helvetica, sans-serif;
-    color: #fff;
+    color: var(--text);
+    background-color: var(--desktop-bg);
     background-size: cover;
     background-position: center ;
     background-repeat: no-repeat;
@@ -53,31 +110,31 @@ header h1{
 input{
     padding: 12px 18px;
     width: 250px;
-    border: 1px solid  rgb(23, 23, 23);
+    border: 1px solid  var(--titlebar);
     border-radius: 8px;
     outline :none;
-    background: rgb(50, 48, 48);
-    color: white;
+    background: var(--surface);
+    color:var(--text);
 
 
 }
 
 input::placeholder{
-    color: #add;
+    color: var(--text);
 }
 
 button {
     padding: 12px 18px;
-    border: 1px solid rgba(255, 255, 255, 0.314);
+    border: 1px solid var(--titlebar);
     border-radius: 8px;
-    background: rgba(255, 255, 255, 0.125);
-    color: white;
+    background: var(--surface);
+    color: var(--text);
     cursor: pointer;
     transition: 0.2s;
 }
 
 button:hover{
-    background: rgba(255, 255, 255, 0.25);
+    background: var(--accent);
     transform: translateY(-2px);
 
 }
@@ -87,8 +144,8 @@ button:hover{
     margin-bottom: 50px;
     max-width: 650px;
     padding: 30px;
-    background: rgba(20,25,35,0.55);
-    border: 1px solid rgba(255, 255, 255, 0.208);
+    background: var(--surface);
+    border: 1px solid var(--titlebar);
     border-radius: 15px;
     backdrop-filter: blur(12px);
 }
@@ -111,7 +168,7 @@ button:hover{
 
 }
 .details p{
-    color: #add;
+    color: var(--text);
     font-size: 14px;
     line-height: 1.7;
 
@@ -137,7 +194,7 @@ button:hover{
     margin-bottom:35px;
   }
 
-  .quickLinks h2,.todo-section{
+  .quickLinks h2,.todo-section h2{
     margin-bottom:15px;
   }
 
@@ -148,24 +205,25 @@ button:hover{
   }
 
   .bookmarks a{
-    color:white;
+    color:var(--text);
     text-decoration:none;
     padding:12px 18px;
-    background:rgba(255,255,255,0.12);
-    border:1px solid rgba(255,255,255,0.2);
+    background:var(--surface);
+    border:1px solid var(--titlebar);
     border-radius:8px;
   }
 
   .bookmarks a:hover{
-    background:rgba(255,255,255,0.25);
+    background:var(--accent);
   }
 
   .todo-section{
     max-width:500px;
     padding:22px;
-    background:rgba(20,25,35,0.55);
-    border:1px solid rgba(255,255,255,0.2);
-    border-radius:12 px;
+    color: var(--text);
+    background: var(--surface);
+    border:1px solid var(--titlebar);
+    border-radius:12px;
     backdrop-filter:blur(12px)
   }
 
@@ -188,7 +246,8 @@ button:hover{
   #todoList li{
     padding:12px;
     margin-bottom:8px;
-    background:rgba(255,255,255,0.1);
+    background:var(--surface);
+    border:1px solid var(--titlebar);
     border-radius:6px;
   }
 
