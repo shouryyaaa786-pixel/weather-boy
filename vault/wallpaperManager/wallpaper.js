@@ -1,6 +1,9 @@
 let input=document.querySelector("#wallpaper-input");
 let uploadBtn=document.querySelector("#btn-wallpaper");
 let wallpaperGrid=document.querySelector("#wallpaperGrid");
+let selectedWallpaper=document.querySelector("#selectedWallpaper")
+
+let selectedImg=[];
 
 
 let db;
@@ -57,14 +60,78 @@ function showWallpaper(){
         request.result.forEach((wallpaper) => {
             let imageURL=URL.createObjectURL(wallpaper.image);
 
+            let div=document.createElement("div");
+            div.classList.add("wallpaper-item");
+
             let img=document.createElement("img");
             img.src=imageURL;
             img.alt=wallpaper.name;
 
-            wallpaperGrid.appendChild(img);
+            let deleteBtn=document.createElement("button");
+            deleteBtn.textContent="Delete";
+
+            deleteBtn.addEventListener("click",()=>{
+                deleteWallpaper(wallpaper.id);
+            })
+
+            div.appendChild(img);
+            div.appendChild(deleteBtn);
+
+            wallpaperGrid.appendChild(div);
 
         });
     }
 
+}
+
+function deleteWallpaper(id){
+    let transaction=db.transaction("wallpapers","readwrite");
+    let store=transaction.objectStore("wallpapers");
+
+    store.delete(id);
+
+    transaction.oncomplete=()=>{
+        showWallpaper();
+    };
+}
+
+let selectBtn=document.createElement("button");
+selectBtn.textContent="select";
+
+selectBtn.addEventListener("click",()=>{
+    selectedWallpaper(wallpaper);
+});
+
+div.appendChild(img);
+div.appendChild(selectBtn);
+div.appendChild(deleteBtn);
+wallpaperGrid.appendChild(div);
+
+
+function showSelected(){
+    selectWallpaper.innerHTML="";
+
+    if(selectedImg.length===0){
+        selectWallpaper.textContent="No wallpaper Selected";
+        return;
+    }
+
+    selectedImg.forEach((wallpaper)=>{
+        
+    })
+}
+
+
+function selectWallpaper(wallpaper){
+    let alreadySelected=selectedImg.some(
+        (item)=>item.id===wallpaper.id
+    )
+
+    if(alreadySelected){
+        return;
+    }
+
+    selectedImg.push(wallpaper);
+    showSelected();
 }
 

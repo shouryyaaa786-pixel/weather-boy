@@ -18,3 +18,21 @@
 #wallpaperGrid img:hover {
     transform: scale(1.03);
 }
+.wallpaper-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.wallpaper-item button {
+    padding: 8px;
+    background: #c0392b;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.wallpaper-item button:hover {
+    background: #922b21;
+}
