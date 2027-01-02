@@ -36,3 +36,35 @@
 .wallpaper-item button:hover {
     background: #922b21;
 }
+
+.selected-sidebar h2{
+    margin-bottom: 20px;
+}
+
+#selectedWallpapers{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.selected-item img{
+    width: 100%;
+    height: 110px;
+    object-fit: contain;
+    background: #171b24;
+}
+.selected-item button{
+    margin-top: 5px;
+}
+.layout{
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 25px;
+    align-items: start;
+}
+.sidebar{
+    padding: 20px;
+    background: rgb(34, 41, 54);
+    min-height: 400px;
+    position: sticky;
+    top: 20px;
+}

@@ -127,8 +127,10 @@ async function getwallpaper(searchquery) {
     let image = data.results[random].urls.regular;
 
     document.body.style.backgroundImage = `url(${image})`;
-    document.body.style.backgroundSize = "cover";
+    document.body.style.backgroundSize = "contain";
     document.body.style.backgroundPosition = "center";
+    document.body.style.backgroundRepeat = "no-repeat";
+document.body.style.backgroundColor = "#111";
 
     console.log("Wallpaper Query", searchquery);
 }
@@ -139,7 +141,7 @@ async function info() {
         console.log("Coordinates not available");
         return;
     }
-      const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,uv_index,is_day&timezone=auto`;
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,uv_index,is_day&timezone=auto`;
 
     let response = await fetch(url);
     let data = await response.json();
@@ -200,7 +202,11 @@ async function info() {
 
 
 
-    await getwallpaper(searchQuery);
+    let savedWallpaper = localStorage.getItem("homepageWallpaper");
+
+    if (!savedWallpaper) {
+        await getwallpaper(searchQuery);
+    }
 
 
 }
@@ -268,4 +274,11 @@ inp.addEventListener("keypress", (e) => {
     }
 
 })
+let savedWallpaper = localStorage.getItem("homepageWallpaper");
 
+if (savedWallpaper) {
+    document.body.style.backgroundImage = `url("${savedWallpaper}")`;
+    document.body.style.backgroundSize = "contain";
+    document.body.style.backgroundPosition = "center";
+    document.body.style.backgroundRepeat = "no-repeat";
+}
