@@ -1,3 +1,4 @@
+
 let inp = document.querySelector(".input");
 let city
 let dauto = document.querySelector(".auto")
@@ -130,7 +131,7 @@ async function getwallpaper(searchquery) {
     document.body.style.backgroundSize = "contain";
     document.body.style.backgroundPosition = "center";
     document.body.style.backgroundRepeat = "no-repeat";
-document.body.style.backgroundColor = "#111";
+    document.body.style.backgroundColor = "#111";
 
     console.log("Wallpaper Query", searchquery);
 }
@@ -202,9 +203,9 @@ async function info() {
 
 
 
-    let savedWallpaper = localStorage.getItem("homepageWallpaper");
+    let savedWallpapers = localStorage.getItem("selectedWallpapers");
 
-    if (!savedWallpaper) {
+    if (!savedWallpapers) {
         await getwallpaper(searchQuery);
     }
 
@@ -276,9 +277,64 @@ inp.addEventListener("keypress", (e) => {
 })
 let savedWallpaper = localStorage.getItem("homepageWallpaper");
 
-if (savedWallpaper) {
-    document.body.style.backgroundImage = `url("${savedWallpaper}")`;
-    document.body.style.backgroundSize = "contain";
-    document.body.style.backgroundPosition = "center";
-    document.body.style.backgroundRepeat = "no-repeat";
+function wallpaper() {
+
+      console.log("Wallpaper function started");
+
+    // if (savedWallpaper) {
+    //     document.body.style.backgroundImage = `url("${savedWallpaper}")`;
+    //     document.body.style.backgroundSize = "cover";
+    //     document.body.style.backgroundPosition = "center";
+    //     return;
+    // }
+    let req = indexedDB.open("wallpaperDB", 1);
+
+    req.onsuccess = (e) => {
+        console.log("database open")
+        let db = e.target.result;
+
+        let transaction = db.transaction("wallpapers", "readonly");
+        let store = transaction.objectStore("wallpapers");
+
+        let getreq = store.getAll();
+        getreq.onsuccess = () => {
+            let wallpaper = getreq.result;
+            if (wallpaper.length === 0) return;
+
+
+            let lastWallpaperId=Number(localStorage.getItem("lastWallpaperId")
+        
+    )||null;
+
+    let availableWallpaper=wallpaper.filter(img=>img.id!==lastWallpaperId);
+
+
+    if(availableWallpaper.length===0){
+        availableWallpaper=wallpaper;
+    }
+
+    let random=Math.floor(Math.random()*availableWallpaper.length);
+
+    let selected=availableWallpaper[random];
+
+    localStorage.setItem("lastWallpaperId",selected.id)
+
+
+            let imageUrl = URL.createObjectURL(selected.image)
+
+            document.body.style.backgroundImage = `url("${imageUrl}")`;
+            document.body.style.backgroundSize = "contain";
+            document.body.style.backgroundPosition = "center";
+            // document.body.style.backgroundPosition = "center center";
+            document.body.style.backgroundRepeat = "no-repeat";
+            document.body.style.backgroundAttachment = "fixed";
+
+            console.log(document.body.style.backgroundSize);
+            console.log(document.body.style.backgroundPosition);
+            console.log(document.body.style.backgroundRepeat);
+
+        }
+    }
 }
+wallpaper();
+

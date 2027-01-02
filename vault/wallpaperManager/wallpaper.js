@@ -69,16 +69,13 @@ function showWallpaper() {
             let img = document.createElement("img");
             img.src = imageURL;
             img.alt = wallpaper.name;
-
             let selectBtn = document.createElement("button");
-            if (wallpaper.id === homepageWallpaperId) {
-                selectWallpaper(wallpaper);
-            }
-            selectBtn.textContent = "select";
+            selectBtn.textContent = "Select";
 
             selectBtn.addEventListener("click", () => {
                 selectWallpaper(wallpaper);
             });
+
 
             if (homepageWallpaperId && wallpaper.id === homepageWallpaperId) {
                 selectWallpaper(wallpaper);
@@ -109,12 +106,12 @@ function deleteWallpaper(id) {
 
     store.delete(id);
 
-    selectedImg=selectedImg.filter(item=>item.id!==id)
+    selectedImg = selectedImg.filter(item => item.id !== id)
 
-    if(homepageWallpaperId===id){
+    if (homepageWallpaperId === id) {
         localStorage.removeItem("homepageWallpaper");
         localStorage.removeItem("homepageWallpaperId");
-        homepageWallpaperId=null;
+        homepageWallpaperId = null;
 
     }
 
@@ -124,12 +121,7 @@ function deleteWallpaper(id) {
     };
 }
 
-let selectBtn = document.createElement("button");
-selectBtn.textContent = "select";
 
-selectBtn.addEventListener("click", () => {
-    selectedWallpaper(wallpaper);
-});
 
 // div.appendChild(img);
 // div.appendChild(selectBtn);
